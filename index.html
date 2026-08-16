@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#05090c" />
+    <meta name="description" content="深夜0:13の無人駅で異変を見つけ、終電から脱出する一人称3D心理サスペンス。" />
+    <title>終電 0:13</title>
+  </head>
+  <body>
+    <canvas id="game-canvas" aria-label="終電 0:13 ゲーム画面"></canvas>
+
+    <div id="vignette" aria-hidden="true"></div>
+    <div id="grain" aria-hidden="true"></div>
+
+    <main id="title-screen" class="screen visible" aria-label="タイトル画面">
+      <div class="title-lockup">
+        <p class="eyebrow">LAST TRAIN</p>
+        <h1><span>終電</span><strong>0:13</strong></h1>
+        <p id="title-status" class="quiet">雨の夜、終電のあとのホーム。</p>
+        <button id="start-button" class="primary-button">START</button>
+        <button id="settings-button" class="text-button">SETTINGS</button>
+      </div>
+      <p class="title-footer">HEADPHONES RECOMMENDED</p>
+    </main>
+
+    <section id="settings-panel" class="panel" aria-label="設定" aria-hidden="true">
+      <div class="panel-card">
+        <header><p class="eyebrow">SETTINGS</p><button id="settings-close" class="icon-button" aria-label="閉じる">×</button></header>
+        <label>MASTER VOLUME <output id="volume-value">70</output><input id="volume-input" type="range" min="0" max="100" step="1" /></label>
+        <label>MOUSE SENSITIVITY <output id="sensitivity-value">50</output><input id="sensitivity-input" type="range" min="15" max="100" step="1" /></label>
+        <label>GRAPHICS<select id="quality-input"><option value="auto">AUTO</option><option value="low">LOW</option><option value="medium">MEDIUM</option><option value="high">HIGH</option></select></label>
+        <button id="reset-save" class="text-button danger">RESET PROGRESS</button>
+      </div>
+    </section>
+
+    <section id="pause-screen" class="screen" aria-hidden="true">
+      <div class="pause-card">
+        <p class="eyebrow">PAUSED</p><h2>0:13</h2>
+        <button id="resume-button" class="primary-button">RESUME</button>
+        <button id="pause-settings-button" class="text-button">SETTINGS</button>
+        <button id="quit-button" class="text-button">TITLE</button>
+      </div>
+    </section>
+
+    <section id="intro" class="screen" aria-hidden="true">
+      <div class="intro-copy">
+        <p>異変がなければ、そのまま先へ。</p>
+        <p>異変を感じたら、来た道を引き返せ。</p>
+        <small><span class="desktop-only">WASD&nbsp; MOVE　MOUSE&nbsp; LOOK　SHIFT&nbsp; WALK FAST</span><span class="touch-only">左で移動　右で視点　ボタンで調べる</span></small>
+        <button id="enter-button" class="primary-button">ホームへ</button>
+      </div>
+    </section>
+
+    <div id="hud" aria-hidden="true">
+      <div id="progress-pips" aria-label="進行度"></div>
+      <div id="crosshair"><i></i></div>
+      <div id="interaction-prompt"></div>
+      <div id="toast" role="status"></div>
+      <div id="objective"><span>異変を見極めろ</span><small>先へ進む / 引き返す</small></div>
+    </div>
+
+    <div id="mobile-controls" aria-hidden="true">
+      <div id="move-pad"><div id="move-knob"></div></div>
+      <button id="inspect-button">調べる</button>
+      <div id="look-pad"></div>
+    </div>
+
+    <section id="result-screen" class="screen" aria-hidden="true">
+      <div class="result-copy"><p id="result-kicker" class="eyebrow"></p><h2 id="result-title"></h2><p id="result-body"></p><button id="retry-button" class="primary-button">もう一度</button><button id="result-title-button" class="text-button">TITLE</button></div>
+    </section>
+
+    <div id="loading" class="visible"><div class="loading-mark">0:13</div><div class="loading-line"><i></i></div><p id="loading-label">ホームを準備しています</p></div>
+    <div id="rotate-notice">端末を横向きにすると、より遊びやすくなります</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
