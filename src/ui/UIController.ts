@@ -30,7 +30,13 @@ export class UIController {
     this.syncSettings(); this.syncTitleStatus(); this.bindButtons();
   }
 
-  ready(): void { this.loading.classList.remove('visible'); this.title.classList.add('visible'); }
+  ready(): void {
+    this.loading.classList.remove('visible');
+    this.loading.style.opacity = '0';
+    this.loading.style.visibility = 'hidden';
+    this.loading.style.pointerEvents = 'none';
+    this.title.classList.add('visible');
+  }
   showLoading(label = 'ホームを準備しています'): void { query<HTMLElement>('#loading-label').textContent = label; this.loading.classList.add('visible'); }
 
   showTitle(): void {

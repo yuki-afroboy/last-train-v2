@@ -9,5 +9,10 @@ Game.boot(canvas).catch((error: unknown) => {
   const loading = document.querySelector<HTMLElement>('#loading');
   const label = document.querySelector<HTMLElement>('#loading-label');
   if (label) label.textContent = '3Dホームを開始できませんでした。WebGL対応ブラウザで再読み込みしてください。';
-  loading?.classList.add('visible');
+  if (loading) {
+    loading.style.removeProperty('opacity');
+    loading.style.removeProperty('visibility');
+    loading.style.removeProperty('pointer-events');
+    loading.classList.add('visible');
+  }
 });
